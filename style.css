@@ -1,0 +1,39 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "articles"
+    label: "Articles"
+    folder: "content/articles"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Country / Region", name: "country", widget: "string", hint: "e.g. Nigeria, Germany, United States" }
+      - { label: "Category", name: "category", widget: "select", options: ["Payroll Compliance", "HCM", "ERP", "HRIS", "Country Guide", "Implementation Tips"] }
+      - { label: "Summary", name: "summary", widget: "text" }
+      - { label: "LinkedIn Article URL", name: "linkedin_url", widget: "string", required: false }
+      - { label: "Cover Image", name: "cover", widget: "image", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false }
+
+  - name: "videos"
+    label: "Videos"
+    folder: "content/videos"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Country / Region", name: "country", widget: "string" }
+      - { label: "Category", name: "category", widget: "select", options: ["Payroll Compliance", "HCM", "ERP", "Country Guide", "Q&A", "Tutorial"] }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "LinkedIn Video URL", name: "linkedin_url", widget: "string" }
+      - { label: "YouTube Embed ID", name: "youtube_id", widget: "string", required: false, hint: "Just the ID part, e.g. dQw4w9WgXcQ" }
+      - { label: "Thumbnail", name: "thumbnail", widget: "image", required: false }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false }

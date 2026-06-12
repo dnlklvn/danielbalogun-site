@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Articles — Daniel Kelvin Balogun</title>
+  <meta name="description" content="Payroll compliance guides and HCM articles across 30+ countries by Daniel Kelvin Balogun." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .page-hero {
+      background: var(--navy);
+      padding: 80px 32px 72px;
+      text-align: center;
+    }
+    .page-hero h1 { color: var(--white); margin-bottom: 16px; }
+    .page-hero p { color: #94A3B8; font-size: 17px; max-width: 500px; margin: 0 auto; }
+
+    .filter-bar {
+      background: var(--off);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 32px;
+      position: sticky; top: var(--nav-h); z-index: 10;
+    }
+    .filter-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+    }
+    .filter-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-right: 8px; }
+    .filter-btn {
+      font-size: 13px; font-weight: 500;
+      color: var(--text-2); background: var(--white);
+      border: 1px solid var(--border);
+      padding: 7px 16px; border-radius: 50px;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent); color: var(--white); border-color: var(--accent);
+    }
+
+    .articles-section { background: var(--white); }
+    .articles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .article-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.25s;
+      display: flex; flex-direction: column;
+    }
+    .article-card:hover {
+      box-shadow: 0 12px 40px rgba(0,0,0,0.09);
+      transform: translateY(-3px);
+    }
+    .article-cover {
+      width: 100%; height: 180px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--slate) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; color: #64748B;
+      position: relative; overflow: hidden;
+    }
+    .article-cover::before {
+      content: '';
+      position: absolute; top: -30px; right: -30px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 24px solid rgba(37,99,235,0.15);
+    }
+    .article-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .article-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .article-date { font-size: 12px; color: var(--muted); }
+    .article-body h3 { font-size: 17px; line-height: 1.35; margin-bottom: 10px; }
+    .article-body p { font-size: 14px; flex: 1; margin-bottom: 16px; }
+    .article-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 600; color: var(--accent);
+      margin-top: auto;
+      transition: gap 0.2s;
+    }
+    .article-link:hover { gap: 10px; }
+
+    .country-flag {
+      font-size: 11px; font-weight: 600;
+      background: rgba(37,99,235,0.08); color: var(--accent);
+      padding: 3px 10px; border-radius: 50px;
+    }
+
+    .featured-strip {
+      background: var(--navy);
+      padding: 60px 32px;
+    }
+    .featured-strip .container { }
+    .featured-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+    }
+    .featured-label {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent-light);
+      margin-bottom: 32px;
+    }
+    .featured-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+    .featured-card h3 { color: var(--white); font-size: 19px; margin-bottom: 10px; }
+    .featured-card p { color: #94A3B8; font-size: 14px; margin-bottom: 20px; }
+    .featured-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 600; color: var(--accent-light);
+    }
+
+    .add-banner {
+      background: rgba(37,99,235,0.06);
+      border: 1px dashed rgba(37,99,235,0.25);
+      border-radius: var(--radius-lg);
+      padding: 40px 28px;
+      text-align: center;
+    }
+    .add-banner p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+    .add-banner strong { color: var(--text-2); }
+
+    @media (max-width: 900px) {
+      .articles-grid { grid-template-columns: 1fr 1fr; }
+      .featured-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .articles-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="page">
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">DKB<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="articles.html" class="active">Articles</a></li>
+        <li><a href="videos.html">Videos</a></li>
+        <li><a href="countries.html">Countries</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <a href="https://linkedin.com/in/danielkelvinbalogun" target="_blank" class="nav-cta">Follow on LinkedIn</a>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <span class="eyebrow" style="color: var(--accent-light);">Knowledge Base</span>
+    <h1>Payroll & HCM Articles</h1>
+    <p>Country compliance guides, implementation playbooks, and system deep-dives — written from real deployments.</p>
+  </div>
+
+  <div class="filter-bar">
+    <div class="filter-inner">
+      <span class="filter-label">Filter</span>
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Payroll Compliance</button>
+      <button class="filter-btn">HCM</button>
+      <button class="filter-btn">Country Guide</button>
+      <button class="filter-btn">Implementation Tips</button>
+      <button class="filter-btn">ERP</button>
+    </div>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="featured-strip">
+    <div class="container">
+      <div class="featured-label">★ Featured Articles</div>
+      <div class="featured-inner">
+        <div class="featured-card">
+          <span class="country-flag" style="background: rgba(59,130,246,0.15); color: var(--accent-light); display: inline-block; margin-bottom:16px;">Nigeria</span>
+          <h3>Nigeria PAYE: A practitioner's guide to Personal Income Tax compliance</h3>
+          <p>PAYE rates, state-level variations, the CRA registration process, and what changes when you scale headcount across states.</p>
+          <a href="https://linkedin.com/in/danielkelvinbalogun" target="_blank" class="featured-link">Read on LinkedIn →</a>
+        </div>
+        <div class="featured-card">
+          <span class="country-flag" style="background: rgba(59,130,246,0.15); color: var(--accent-light); display: inline-block; margin-bottom:16px;">United Kingdom</span>
+          <h3>UK Payroll Setup: PAYE, NI Categories, and RTI — a complete breakdown</h3>
+          <p>Employer NI contributions, Real Time Information submission timelines, and the most common mistakes in UK payroll configuration.</p>
+          <a href="https://linkedin.com/in/danielkelvinbalogun" target="_blank" class="featured-link">Read on LinkedIn →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALL ARTICLES -->
+  <section class="articles-section">
+    <div class="container">
+      <div class="section-header" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;">
+        <div>
+          <span class="eyebrow">All Articles</span>
+          <h2>Published guides</h2>
+        </div>
+      </div>
+      <div class="articles-grid">
+
+        <!-- ARTICLE 1 -->
+        <div class="article-card">
+          <div class="article-cover">
+            <span>Article cover image</span>
+          </div>
+          <div class="article-body">
+            <div class="article-meta">
+              <span class="country-flag">Germany</span>
+              <span class="article-date">Coming soon</span>
+            </div>
+            <h3>Germany Payroll: Social Insurance, Lohnsteuer, and what employers miss</h3>
+            <p>German payroll has some of the highest employer social contributions in Europe. Here's how to model them correctly before go-live.</p>
+            <a href="https://linkedin.com/in/danielkelvinbalogun" target="_blank" class="article-link">Read on LinkedIn →</a>
+          </div>
+        </div>
+
+        <!-- ARTICLE 2 -->
+        <div class="article-card">
+          <div class="article-cover"></div>
+          <div class="article-body">
+            <div class="article-meta">
+              <span class="country-flag">South Africa</span>
+              <span class="article-date">Coming soon</span>
+            </div>
+            <h3>South Africa PAYE, UIF, and SDL: what every HR team must configure</h3>
+            <p>A breakdown of South African statutory deductions, employer obligations, and the nuances of the EMP201 return.</p>
+            <a href="https://linkedin.com/in/danielkelvinbalogun" target="_blank" class="article-link">Read on LinkedIn →</a>
+          </div>
+        </div>
+
+        <!-- ARTICLE 3 -->
+        <div class="article-card">
+          <div class="article-cover"></div>
+          <div class="article-body">
+            <div class="article-meta">
+              <span class="country-flag">United States</span>
+              <span class="article-date">Coming soon</span>
+            </div>
+            <h3>US Multi-State Payroll: nexus, withholding, and what HR operations get wrong</h3>
+            <p>When employees work across state lines, payroll gets complicated fast. Here's the framework I use with every US client.</p>
+            <a href="https://linkedin.com/in/danielkelvinbalogun" target="_blank" class="article-link">Read on LinkedIn →</a>
+          </div>
+        </div>
+
+        <!-- ADD NEW ARTICLES HERE -->
+        <div class="add-banner">
+          <p><strong>New articles are published on LinkedIn first.</strong></p>
+          <p>Follow for updates — country guides and implementation deep-dives drop regularly.</p>
+          <a href="https://linkedin.com/in/danielkelvinbalogun" target="_blank" class="btn btn-primary" style="margin-top:16px; font-size:13px; padding: 10px 22px;">Follow Daniel on LinkedIn</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">DKB<span>.</span></div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="videos.html">Videos</a>
+        <a href="countries.html">Countries</a>
+        <a href="about.html">About</a>
+        <a href="https://linkedin.com/in/danielkelvinbalogun" target="_blank">LinkedIn</a>
+      </div>
+      <div class="footer-copy">© 2025 Daniel Kelvin Balogun</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        // Full filtering would require a SSG — here it's visual only
+      });
+    });
+  </script>
+</body>
+</html>
